@@ -1,0 +1,99 @@
+/* Base — mobile (375px+) */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 40px 20px 80px;
+  min-height: calc(100vh - 63px);
+}
+
+.topRow {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  margin-bottom: 0;
+}
+
+.title {
+  font-family: var(--font-geist-inter);
+  font-weight: 400;
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  margin-bottom: 20px;
+}
+
+.description {
+  font-family: var(--font-geist-inter);
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  color: var(--color-text-secondary);
+  max-width: 516px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  width: 335px;
+  height: 516px;
+  flex-shrink: 0;
+  background: var(--color-bg-secondary);
+  border-radius: 30px;
+  overflow: hidden;
+  padding-bottom: 20px;
+}
+
+/* Tablet (768px+) */
+
+@media screen and (min-width: 768px) {
+  .page {
+    padding: 32px 32px 40px;
+    height: calc(100vh - 91px);
+    min-height: auto;
+    overflow: hidden;
+  }
+
+  .content {
+    width: auto;
+    max-height: 544px;
+    flex: 1;
+    min-height: 0;
+    flex-shrink: 1;
+  }
+
+  .title {
+    font-size: 38px;
+  }
+
+  .description {
+    font-size: 16px;
+  }
+}
+
+/* Desktop (1440px+) */
+
+@media screen and (min-width: 1440px) {
+  .page {
+    padding: 60px 100px;
+    gap: 40px;
+  }
+  .content {
+    max-height: 439px;
+  }
+
+  .topRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .header {
+    min-width: 0;
+  }
+}

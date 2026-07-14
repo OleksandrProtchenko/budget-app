@@ -1,0 +1,238 @@
+:root {
+  --font-family: "Inter", sans-serif;
+  --color-green: #0ef387;
+  --color-error: #ff4e4e;
+  --color-border: #444;
+  --color-bg: #171719;
+  --transition: 0.2s ease;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 335px;
+  background-color: var(--color-bg);
+  border-radius: 30px;
+  padding: 28px 27px 27px 20px;
+}
+
+.input,
+.categoryButton,
+.textarea,
+.customInput {
+  width: 100%;
+  height: 48px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: transparent;
+  color: white;
+  font-family: var(--font-family);
+  font-size: 14px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.input:focus,
+.textarea:focus,
+.categoryButton:focus,
+.customInput:focus,
+.customInput:hover,
+.calendarInputWrapper:hover .customInput {
+  border-color: var(--color-green) !important;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  width: 100%;
+}
+
+.fieldGroup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+}
+
+.radioGroup {
+  display: flex;
+  gap: 16px;
+}
+
+.radioLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.radioLabel input {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #555;
+  border-radius: 50%;
+  position: relative;
+  cursor: pointer;
+  transition: border-color var(--transition);
+}
+
+.radioLabel input::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: transparent;
+  transition: background var(--transition);
+}
+
+.radioLabel input:checked {
+  border-color: var(--color-green);
+}
+.radioLabel input:checked::after {
+  background: var(--color-green);
+}
+
+.label {
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  color: #fafafa;
+}
+
+.sumWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.sumWrapper .input {
+  padding-right: 50px;
+}
+
+.currency {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+}
+
+.categoryButton {
+  text-align: left;
+  cursor: pointer;
+}
+
+.textarea {
+  min-height: 100px;
+  max-height: 160px;
+  resize: none;
+  scrollbar-width: thin;
+}
+
+.calendarInputWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.iconCalendar {
+  width: 16px;
+  height: 16px;
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  transition: filter var(--transition);
+  filter: brightness(0) invert(1);
+}
+
+.calendarInputWrapper:hover .iconCalendar,
+.isOpen .iconCalendar {
+  filter: invert(72%) sepia(77%) saturate(2462%) hue-rotate(107deg)
+    brightness(101%) contrast(92%);
+}
+
+.error {
+  position: absolute;
+  bottom: -14px;
+  font-size: 10px;
+  color: var(--color-error);
+}
+
+.inputError,
+.timeInputError {
+  border-color: var(--color-error) !important;
+}
+
+.submitButtonForm {
+  width: 115px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  background-color: var(--color-green);
+  font-size: 14px;
+  transition: opacity var(--transition);
+}
+
+.submitButtonForm:hover {
+  opacity: 0.8;
+}
+
+.input::-webkit-outer-spin-button,
+.input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .form {
+    gap: 20px;
+    width: 704px;
+    max-width: 704px;
+    padding: 40px 103px 40px 113px;
+  }
+  .row {
+    gap: 19px;
+  }
+  .radioLabel input {
+    width: 24px;
+    height: 24px;
+  }
+  .label,
+  .input,
+  .categoryButton,
+  .submitButtonForm {
+    font-size: 16px;
+  }
+  .input,
+  .categoryButton {
+    height: 48px;
+  }
+  .iconCalendar {
+    width: 20px;
+    height: 20px;
+    right: 23px;
+  }
+  .submitButtonForm {
+    width: 119px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .form {
+    width: 566px;
+    max-width: 566px;
+    padding: 40px 38px 40px 40px;
+  }
+}
