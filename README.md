@@ -83,6 +83,6 @@ npm run build
 
 ## 🔗 Additional Information
 
-- **Live Demo:**
+- **Live Demo:** [budget-app-puce-beta.vercel.app](https://budget-app-puce-beta.vercel.app/)
 - **Design:** Follows modern UI/UX trends with a Mobile-First approach.
 - **Developed as part of the GoIT Educational Program.**
